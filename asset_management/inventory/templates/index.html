@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Asset Management System</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>ASSET MANAGEMENT SYSTEM</h1>
+
+</header>
+
+<div class="container">
+
+<h2>Assets</h2>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+<th>Name</th>
+<th>Type</th>
+<th>Status</th>
+
+</tr>
+
+{% for asset in assets %}
+
+<tr>
+
+<td>{{ asset.id }}</td>
+<td>{{ asset.name }}</td>
+<td>{{ asset.asset_type }}</td>
+<td>{{ asset.status }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<hr>
+
+<h2>Inventory</h2>
+
+<table>
+
+<tr>
+
+<th>Item</th>
+<th>Quantity</th>
+<th>Threshold</th>
+
+</tr>
+
+{% for item in inventory %}
+
+<tr>
+
+<td>{{ item.item_type }}</td>
+<td>{{ item.quantity }}</td>
+<td>{{ item.threshold }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<hr>
+
+<h2>Assignments</h2>
+
+<table>
+
+<tr>
+
+<th>Asset</th>
+<th>Employee</th>
+<th>Date Assigned</th>
+
+</tr>
+
+{% for assign in assignments %}
+
+<tr>
+
+<td>{{ assign.asset }}</td>
+<td>{{ assign.employee }}</td>
+<td>{{ assign.date_assigned }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<hr>
+
+<h2>Repair Tickets</h2>
+
+<table>
+
+<tr>
+
+<th>Asset</th>
+<th>Issue</th>
+<th>Status</th>
+
+</tr>
+
+{% for repair in repairs %}
+
+<tr>
+
+<td>{{ repair.asset }}</td>
+<td>{{ repair.issue }}</td>
+<td>{{ repair.status }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<button onclick="welcome()">Click Here</button>
+
+</div>
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+
+</html>
